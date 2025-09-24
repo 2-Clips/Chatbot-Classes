@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.venv/
+venv/
+.env
+
+# OS/IDE
+.DS_Store
+../.idea/
+.vscode/
+
+# Local data and caches
+Chatbot-Classes/documents/
+Chatbot-Classes/chroma_collections/
+

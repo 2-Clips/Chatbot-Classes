@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eclipse-class-chatbot
+    ports:
+      - "8000:8000"
+    # .env 파일을 루트에 두고 OPENAI_API_KEY 등 환경변수를 관리하세요.
+    env_file:
+      - .env
+    environment:
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4o}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-08-01-preview}
+      ZER0X_VISION_MODEL: ${ZER0X_VISION_MODEL:-azure/gpt-4o-2024-11-20}
+    volumes:
+      - ./documents:/app/Chatbot-Classes/documents
+      - ./chroma_collections:/app/Chatbot-Classes/chroma_collections
+    restart: unless-stopped
